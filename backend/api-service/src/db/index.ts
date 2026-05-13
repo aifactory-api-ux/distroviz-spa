@@ -1,4 +1,4 @@
-import { Pool, QueryResult } from 'pg';
+import { Pool, QueryResult, QueryResultRow } from 'pg';
 
 const pool = new Pool({
   host: process.env.POSTGRES_HOST || 'localhost',
@@ -15,12 +15,12 @@ pool.on('error', (err) => {
   console.error('Unexpected database error:', err);
 });
 
-export async function query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<T[]> {
+export async function query<T extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]): Promise<T[]> {
   const result: QueryResult<T> = await pool.query(text, params);
   return result.rows;
 }
 
-export async function queryOne<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<T | null> {
+export async function queryOne<T extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]): Promise<T | null> {
   const result: QueryResult<T> = await pool.query(text, params);
   return result.rows[0] ?? null;
 }
