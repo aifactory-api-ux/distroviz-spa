@@ -1,19 +1,42 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, jest } from '@jest/globals';
 
-const mockThemeContext = { theme: 'light', toggleTheme: jest.fn() };
-const mockToastContext = { toasts: [], showToast: jest.fn(), removeToast: jest.fn() };
-
-jest.mock('../src/contexts/ThemeContext', () => ({
-  useTheme: () => mockThemeContext,
-  ThemeProvider: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+jest.mock('../src/hooks/useTheme', () => ({
+  useTheme: () => ({ theme: 'light', toggleTheme: jest.fn() }),
 }));
 
-jest.mock('../src/contexts/ToastContext', () => ({
-  useToast: () => mockToastContext,
-  ToastProvider: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+jest.mock('../src/hooks/useToast', () => ({
+  useToast: () => ({ toasts: [], showToast: jest.fn(), removeToast: jest.fn() }),
+}));
+
+jest.mock('../src/hooks/useOrders', () => ({
+  useOrders: () => ({
+    orders: [], total: 0, loading: false, error: null,
+    fetchOrders: jest.fn(), createOrder: jest.fn(),
+    page: 1, setPage: jest.fn(), setFilters: jest.fn()
+  }),
+}));
+
+jest.mock('../src/hooks/usePlants', () => ({
+  usePlants: () => ({ plants: [], loading: false, error: null }),
+}));
+
+jest.mock('../src/hooks/useDistributionCenters', () => ({
+  useDistributionCenters: () => ({ centers: [], loading: false, error: null }),
+}));
+
+jest.mock('../src/hooks/useKpis', () => ({
+  useKpis: () => ({ kpis: null, loading: false, error: null }),
+}));
+
+jest.mock('../src/hooks/useTrendChart', () => ({
+  useTrendChart: () => ({ trendData: [], loading: false, error: null }),
+}));
+
+jest.mock('../src/hooks/usePlantChart', () => ({
+  usePlantChart: () => ({ plantVolumes: [], loading: false, error: null }),
 }));
 
 jest.mock('../src/components/ui/ErrorBanner', () => ({

@@ -32,6 +32,9 @@ export function useKpis(filters: KpiFilters = {}): UseKpisReturn {
         throw new Error(err.detail);
       }
       const data: KpiMetrics = await response.json();
+      if (!data.dispatched_units && !data.completed_orders && !data.fulfillment_rate) {
+        throw new Error('Invalid KPI data: missing required fields');
+      }
       setKpis(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error fetching KPIs');

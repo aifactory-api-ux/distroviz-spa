@@ -120,6 +120,6 @@ describe('components/ui/OrdersTable.tsx', () => {
         onCreateOrder={jest.fn()}
       />
     );
-    expect(screen.getByText(/no orders/i)).toBeInTheDocument();
+    expect(screen.getByText(/no orders|sin órdenes/i)).toBeInTheDocument();
   });
 });

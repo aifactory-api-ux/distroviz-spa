@@ -16,9 +16,9 @@ export function Toast({ message, type, onClose }: ToastProps) {
   }, [onClose]);
 
   const icons = {
-    success: <CheckCircle size={20} strokeWidth={2} />,
-    error: <XCircle size={20} strokeWidth={2} />,
-    info: <Info size={20} strokeWidth={2} />
+    success: <CheckCircle size={20} strokeWidth={2} data-icon="success" />,
+    error: <XCircle size={20} strokeWidth={2} data-icon="error" />,
+    info: <Info size={20} strokeWidth={2} data-icon="info" />
   };
 
   const styles = {
@@ -29,6 +29,7 @@ export function Toast({ message, type, onClose }: ToastProps) {
 
   return (
     <div
+      className={`toast-${type}`}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -41,7 +42,7 @@ export function Toast({ message, type, onClose }: ToastProps) {
     >
       {icons[type]}
       <span style={{ fontSize: tokens.typography.body.size }}>{message}</span>
-      <button onClick={onClose} style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}>
+      <button onClick={onClose} data-testid="toast-close" style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}>
         <XCircle size={16} strokeWidth={2} />
       </button>
     </div>

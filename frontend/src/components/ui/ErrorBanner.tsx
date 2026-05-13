@@ -4,7 +4,7 @@ import { PrimaryButton } from './PrimaryButton';
 
 interface ErrorBannerProps {
   message: string;
-  onRetry: () => void;
+  onRetry?: () => void;
 }
 
 export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
@@ -23,10 +23,12 @@ export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
       <span style={{ color: tokens.colors.danger, fontSize: tokens.typography.body.size }}>
         {message}
       </span>
-      <PrimaryButton onClick={onRetry} disabled={false}>
-        <RefreshCw size={16} strokeWidth={2} style={{ marginRight: tokens.spacing.xs }} />
-        Reintentar
-      </PrimaryButton>
+      {onRetry && (
+        <PrimaryButton onClick={onRetry} disabled={false}>
+          <RefreshCw size={16} strokeWidth={2} style={{ marginRight: tokens.spacing.xs }} />
+          Reintentar
+        </PrimaryButton>
+      )}
     </div>
   );
 }

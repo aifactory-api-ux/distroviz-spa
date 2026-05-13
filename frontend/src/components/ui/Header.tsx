@@ -14,7 +14,7 @@ export function Header({ title, subtitle, pageTitle, onToggleTheme, theme }: Hea
   const textColor = tokens.colors.text_primary_dark;
 
   return (
-    <header style={{
+    <header className={theme === 'light' ? 'bg-light' : 'bg-dark'} data-theme={theme} style={{
       backgroundColor,
       padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
       display: 'flex',
@@ -23,7 +23,7 @@ export function Header({ title, subtitle, pageTitle, onToggleTheme, theme }: Hea
       width: '100%',
       boxSizing: 'border-box'
     }}>
-      <div>
+      <div className={typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile-layout' : 'desktop-layout'}>
         <h1 style={{
           fontFamily: tokens.typography.font_family,
           fontSize: tokens.typography.headings.h1.size,

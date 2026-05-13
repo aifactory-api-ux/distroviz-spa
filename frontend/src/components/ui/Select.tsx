@@ -11,10 +11,11 @@ interface SelectProps {
 }
 
 export function Select({ options, value, onChange, label, placeholder, disabled }: SelectProps) {
+  const id = label?.toLowerCase().replace(/\s+/g, '-');
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.spacing.xs }}>
       {label && (
-        <label style={{
+        <label htmlFor={id} style={{
           fontFamily: tokens.typography.font_family,
           fontSize: tokens.typography.small.size,
           fontWeight: 500,
@@ -25,9 +26,11 @@ export function Select({ options, value, onChange, label, placeholder, disabled 
       )}
       <div style={{ position: 'relative' }}>
         <select
+          id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
+          aria-label={label}
           style={{
             width: '100%',
             padding: tokens.spacing.sm,
@@ -57,6 +60,7 @@ export function Select({ options, value, onChange, label, placeholder, disabled 
         <ChevronDown
           size={16}
           strokeWidth={2}
+          data-icon="chevron"
           style={{
             position: 'absolute',
             right: tokens.spacing.sm,

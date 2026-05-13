@@ -16,7 +16,7 @@ describe('hooks/useToast.ts', () => {
     });
     expect(result.current.toasts.length).toBeGreaterThan(0);
     expect(result.current.toasts[0].message).toBe('Test toast');
-    expect(result.current.toasts[0].variant).toBe('success');
+    expect(result.current.toasts[0].type).toBe('success');
   });
 
   it('hides toast when hide is called', async () => {

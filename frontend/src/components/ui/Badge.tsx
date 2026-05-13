@@ -21,10 +21,11 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 export function Badge({ status, children }: BadgeProps) {
-  const style = STATUS_STYLES[status];
+  const style = STATUS_STYLES[status] || { bg: tokens.colors.warning_light, color: tokens.colors.warning };
 
   return (
     <span
+      className={`badge-${status}`}
       style={{
         display: 'inline-block',
         padding: `${tokens.spacing.xs} ${tokens.spacing.sm}`,

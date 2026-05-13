@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { renderHook, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 
@@ -113,5 +113,3 @@ describe('hooks/useOrders.ts', () => {
     });
   });
 });
-
-import { act } from '@jest/globals';

@@ -31,6 +31,43 @@ export function OrdersTable({ orders, loading, page, pageSize, total, onPageChan
     );
   }
 
+  if (orders.length === 0) {
+    return (
+      <div
+        style={{
+          padding: tokens.spacing.md,
+          background: tokens.colors.surface_light,
+          borderRadius: tokens.border_radius.lg,
+          boxShadow: tokens.shadows.card
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: tokens.spacing.md }}>
+          <div>
+            <h3 style={{
+              fontSize: tokens.typography.headings.h3.size,
+              fontWeight: tokens.typography.headings.h3.weight,
+              lineHeight: tokens.typography.headings.h3.line_height,
+              margin: 0
+            }}>
+              Órdenes recientes
+            </h3>
+            <p style={{
+              fontSize: tokens.typography.small.size,
+              color: tokens.colors.text_secondary_light,
+              margin: 0
+            }}>
+              Despachos desde plantas hacia centros de distribución
+            </p>
+          </div>
+          <PrimaryButton onClick={onCreateOrder}>Crear Orden</PrimaryButton>
+        </div>
+        <p style={{ textAlign: 'center', color: tokens.colors.text_secondary_light, padding: tokens.spacing.lg }}>
+          No hay órdenes para mostrar
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div
       style={{

@@ -10,6 +10,7 @@ interface UseOrdersReturn {
   orders: Order[];
   total: number;
   loading: boolean;
+  creating: boolean;
   error: string | null;
   fetchOrders: () => Promise<void>;
   createOrder: (data: OrderCreate) => Promise<void>;
@@ -30,6 +31,7 @@ export function useOrders(filters: OrderFilters = {}): UseOrdersReturn {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [currentFilters, setCurrentFilters] = useState<OrderFilters>(filters);
+  const [creating, setCreating] = useState(false);
 
   const fetchOrders = useCallback(async () => {
     setLoading(true);
@@ -61,16 +63,22 @@ export function useOrders(filters: OrderFilters = {}): UseOrdersReturn {
   }, [fetchOrders]);
 
   const createOrder = useCallback(async (data: OrderCreate) => {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    if (!response.ok) {
-      const err: ApiError = await response.json();
-      throw new Error(err.detail);
+    setCreating(true);
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) {
+        const err: ApiError = await response.json();
+        throw new Error(err.detail);
+      }
+      await fetchOrders();
+    } finally {
+      setCreating(false);
     }
-  }, []);
+  }, [fetchOrders]);
 
   const updateOrder = useCallback(async (id: number, data: OrderCreate) => {
     const response = await fetch(`${import.meta.env.VITE_API_URL}/api/orders/${id}`, {
@@ -103,6 +111,7 @@ export function useOrders(filters: OrderFilters = {}): UseOrdersReturn {
     orders,
     total,
     loading,
+    creating,
     error,
     fetchOrders,
     createOrder,

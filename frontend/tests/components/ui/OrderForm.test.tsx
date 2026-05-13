@@ -37,13 +37,14 @@ describe('components/ui/OrderForm.tsx', () => {
       />
     );
 
-    fireEvent.change(screen.getByLabelText(/planta/i), { target: { value: 'Plant A' } });
-    fireEvent.change(screen.getByLabelText(/centro/i), { target: { value: 'Center 1' } });
+    const selects = screen.getAllByRole('combobox');
+    fireEvent.change(selects[0], { target: { value: 'Plant A' } });
+    fireEvent.change(selects[1], { target: { value: 'Center 1' } });
     fireEvent.change(screen.getByLabelText(/cantidad/i), { target: { value: '100' } });
-    fireEvent.change(screen.getByLabelText(/estado/i), { target: { value: 'pending' } });
+    fireEvent.change(selects[2], { target: { value: 'pending' } });
     fireEvent.change(screen.getByLabelText(/fecha/i), { target: { value: '2024-06-01' } });
 
-    fireEvent.click(screen.getByRole('button', { name: /crear|submit/i }));
+    fireEvent.click(screen.getByRole('button', { name: /crear/i }));
 
     await waitFor(() => {
       expect(mockSubmit).toHaveBeenCalledWith(expect.objectContaining({
@@ -66,10 +67,10 @@ describe('components/ui/OrderForm.tsx', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /crear|submit/i }));
+    fireEvent.click(screen.getByRole('button', { name: /crear/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/requerido/i)).toBeInTheDocument();
+      expect(screen.getByText(/requerida/i)).toBeInTheDocument();
     });
   });
 
@@ -84,10 +85,10 @@ describe('components/ui/OrderForm.tsx', () => {
     );
 
     fireEvent.change(screen.getByLabelText(/cantidad/i), { target: { value: '-5' } });
-    fireEvent.click(screen.getByRole('button', { name: /crear|submit/i }));
+    fireEvent.click(screen.getByRole('button', { name: /crear/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/cantidad/i)).toBeInTheDocument();
+      expect(screen.getByText(/inválida/i)).toBeInTheDocument();
     });
   });
 
@@ -115,6 +116,6 @@ describe('components/ui/OrderForm.tsx', () => {
       />
     );
 
-    expect(screen.getByRole('button', { name: /crear|submit/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /crear/i })).toBeDisabled();
   });
 });

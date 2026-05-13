@@ -57,13 +57,13 @@ export function KpiCard({ icon, value, label, delta, loading }: KpiCardProps) {
       </div>
       {loading ? (
         <>
-          <div style={{
+          <div className="skeleton" style={{
             height: '40px',
             backgroundColor: tokens.colors.border_light,
             borderRadius: tokens.border_radius.sm,
             animation: 'pulse 1.5s infinite'
           }} />
-          <div style={{
+          <div className="skeleton" style={{
             height: '16px',
             width: '60%',
             backgroundColor: tokens.colors.border_light,
@@ -73,6 +73,7 @@ export function KpiCard({ icon, value, label, delta, loading }: KpiCardProps) {
       ) : (
         <>
           <span
+            className={isNegative ? 'text-danger' : ''}
             style={{
               fontFamily: tokens.typography.font_family,
               fontSize: tokens.typography.kpi_value.size,
