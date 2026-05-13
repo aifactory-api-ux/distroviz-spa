@@ -1,0 +1,883 @@
+{
+  "contract_version": "1.0",
+  "status": "completed",
+  "project_id": "04027f8d-56bf-40c9-b7be-a9962f71d610",
+  "session_id": "b882c3f8-9d20-4c36-aceb-506d4e3b59cb",
+  "generated_at": "2026-05-13T20:56:19.626280+00:00",
+  "figma_source": {
+    "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+    "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+    "node_id": null,
+    "node_ids": null
+  },
+  "implementation": {
+    "goal": "Implement the approved Figma design faithfully. The frontend developer should be able to reproduce layout, visual hierarchy, tokens, components, responsive behavior, and interactions from this contract without additional UI/UX conversation context.",
+    "source_of_truth_order": [
+      "Figma screenshots and get_design_context output",
+      "Figma metadata/XML node hierarchy",
+      "Figma variables/styles",
+      "Code Connect mappings",
+      "UI/UX design_bundle and refinement history",
+      "Owner/Architect project context"
+    ],
+    "figma_file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+    "frontend_stack_hints": {
+      "architect_result": {
+        "status": "completed",
+        "summary": "Distroviz es una herramienta de visualización de sistemas distribuidos que permite modelar, simular y analizar arquitecturas de software de manera interactiva. La solución propuesta se basa en una arquitectura de frontend SPA con React y una capa de backend ligera en Node.js con Express para servir datos estáticos y gestionar la lógica de simulación. Los componentes principales incluyen un motor de simulación de eventos, un grafo de dependencias, un panel de control en tiempo real y un sistema de exportación de diagramas. Se ha seleccionado React 18 con TypeScript para el frontend por su ecosistema maduro y capacidad de renderizado eficiente, junto con D3.js para la visualización de grafos. El backend utiliza Node.js 20 con Express para APIs REST y WebSockets para actualizaciones en tiempo real. Se aplica un patrón de arquitectura de microfrontends para mantener la modularidad del frontend y un backend monolítico simple para reducir la complejidad inicial. La escalabilidad se aborda mediante la separación del motor de simulación como un worker independiente y el uso de Redis para la gestión de estados compartidos. La disponibilidad se garantiza con un despliegue en contenedores Docker orquestados con Kubernetes, permitiendo escalado horizontal de los workers de simulación. Las consideraciones de seguridad incluyen autenticación JWT, validación de entrada en todas las APIs y cifrado de datos en tránsito mediante HTTPS. El timeline estimado de implementación es de 4 a 6 meses, dividido en fases: prototipo funcional (2 meses), versión beta con simulación básica (2 meses), y versión estable con exportación y análisis avanzado (2 meses).",
+        "recommended_stack": "- Node.js 20\n- Express 4.18\n- React 18\n- TypeScript 5\n- D3.js 7\n- PostgreSQL 15\n- Redis 7\n- Docker\n- Kubernetes\n- WebSocket (ws library)",
+        "quality_attributes": "- Rendimiento en renderizado de grafos con miles de nodos\n- Capacidad de respuesta en tiempo real (latencia < 100ms)\n- Escalabilidad horizontal del motor de simulación\n- Mantenibilidad del código mediante TypeScript y pruebas unitarias\n- Seguridad en la autenticación y autorización de usuarios\n- Portabilidad del despliegue mediante contenedores",
+        "integration_plan": "- API REST para CRUD de proyectos y nodos del sistema distribuido.\n- WebSocket para transmisión de eventos de simulación en tiempo real.\n- Integración con GitHub/GitLab para importar arquitecturas desde repositorios.\n- Exportación a formatos estándar (PNG, SVG, JSON, PlantUML).\n- API de autenticación OAuth2 con proveedores externos (Google, GitHub).\n- Webhook para notificar eventos de simulación a sistemas externos.",
+        "deployment_strategy": "El despliegue se realizará en la nube utilizando AWS como proveedor principal, aprovechando servicios como EKS (Kubernetes) para orquestación de contenedores, RDS para PostgreSQL y ElastiCache para Redis. La contenedorización se implementa con Docker, creando imágenes optimizadas para cada componente (frontend, backend, worker de simulación). El pipeline CI/CD se configura con GitHub Actions, incluyendo etapas de linting, pruebas unitarias, pruebas de integración, construcción de imágenes Docker y despliegue automatizado en los entornos de staging y producción. Se definen tres ambientes: desarrollo (dev) con recursos mínimos y base de datos compartida, staging que replica producción para pruebas de carga, y producción con alta disponibilidad y escalado automático. La estrategia de rollout es blue-green, permitiendo cambios sin downtime mediante la conmutación entre dos entornos completos. Para backup y disaster recovery, se implementan snapshots diarios de RDS, replicación cross-region de datos críticos y un plan de restauración con RTO de 4 horas y RPO de 1 hora. La alta disponibilidad se logra con múltiples réplicas de los servicios en diferentes zonas de disponibilidad y un balanceador de carga (ALB) distribuyendo el tráfico.",
+        "risks": "- Complejidad en la simulación precisa de sistemas distribuidos reales, lo que puede requerir iteraciones adicionales.\n- Rendimiento del renderizado de grafos con más de 10,000 nodos, que podría degradar la experiencia de usuario.\n- Dependencia de bibliotecas de terceros (D3.js) que pueden tener limitaciones en interactividad avanzada.\n- Posible sobrecarga del motor de simulación si múltiples usuarios ejecutan simulaciones concurrentes.\n- Curva de aprendizaje para usuarios no técnicos al modelar sistemas distribuidos complejos.",
+        "actions": "- Configurar el repositorio de código con estructura de monorepo usando Turborepo para gestionar frontend y backend.\n- Implementar el modelo de datos en PostgreSQL para proyectos, nodos, aristas y configuraciones de simulación.\n- Desarrollar el motor de simulación básico con capacidad de ejecutar eventos secuenciales y paralelos.\n- Crear el componente de visualización de grafos con D3.js, incluyendo zoom, pan y selección de nodos.\n- Configurar el pipeline CI/CD con GitHub Actions para pruebas automáticas y despliegue en staging.\n- Implementar autenticación JWT con refresh tokens y protección de rutas en el frontend.",
+        "next_steps": "- Realizar un spike técnico para validar el rendimiento de D3.js con 5,000 nodos y 10,000 aristas.\n- Diseñar la interfaz de usuario para el modelado de sistemas distribuidos (arrastrar y soltar componentes).\n- Definir el formato de datos de simulación (eventos, estados, métricas) en conjunto con el equipo de producto.\n- Configurar el entorno de desarrollo local con Docker Compose para frontend, backend, PostgreSQL y Redis.\n- Crear historias de usuario para las funcionalidades core del MVP (crear proyecto, agregar nodos, ejecutar simulación básica).",
+        "open_questions": "- ¿Se requiere soporte para simulación de fallos (caídas de nodos, latencia de red) desde la versión inicial?\n- ¿Cuál es el número máximo de nodos y aristas que debe soportar la herramienta en producción?\n- ¿Se necesita integración con herramientas de monitoreo existentes (Prometheus, Grafana) para importar datos reales?\n- ¿El motor de simulación debe ejecutarse en el cliente (WebAssembly) o en el servidor para mayor control?\n- ¿Hay requisitos de accesibilidad (WCAG) que deban cumplirse en la interfaz de usuario?",
+        "document": "# Distroviz - Síntesis Técnica\n\n## Resumen Ejecutivo\nDistroviz es una herramienta de visualización de sistemas distribuidos que permite modelar, simular y analizar arquitecturas de software de manera interactiva. La solución propuesta se basa en una arquitectura de frontend SPA con React y una capa de backend ligera en Node.js con Express para servir datos estáticos y gestionar la lógica de simulación. Los componentes principales incluyen un motor de simulación de eventos, un grafo de dependencias, un panel de control en tiempo real y un sistema de exportación de diagramas. Se ha seleccionado React 18 con TypeScript para el frontend por su ecosistema maduro y capacidad de renderizado eficiente, junto con D3.js para la visualización de grafos. El backend utiliza Node.js 20 con Express para APIs REST y WebSockets para actualizaciones en tiempo real. Se aplica un patrón de arquitectura de microfrontends para mantener la modularidad del frontend y un backend monolítico simple para reducir la complejidad inicial. La escalabilidad se aborda mediante la separación del motor de simulación como un worker independiente y el uso de Redis para la gestión de estados compartidos. La disponibilidad se garantiza con un despliegue en contenedores Docker orquestados con Kubernetes, permitiendo escalado horizontal de los workers de simulación. Las consideraciones de seguridad incluyen autenticación JWT, validación de entrada en todas las APIs y cifrado de datos en tránsito mediante HTTPS. El timeline estimado de implementación es de 4 a 6 meses, dividido en fases: prototipo funcional (2 meses), versión beta con simulación básica (2 meses), y versión estable con exportación y análisis avanzado (2 meses).\n\n## Stack Tecnológico Recomendado\n- **Backend**: Node.js 20 con Express 4.18\n- **Frontend**: React 18 con TypeScript 5\n- **Visualización**: D3.js 7\n- **Base de Datos**: PostgreSQL 15\n- **Caché**: Redis 7\n- **Contenedores**: Docker y Kubernetes\n- **Comunicación en tiempo real**: WebSocket (ws library)\n\n## Atributos de Calidad Prioritarios\n- Rendimiento en renderizado de grafos con miles de nodos\n- Capacidad de respuesta en tiempo real (latencia < 100ms)\n- Escalabilidad horizontal del motor de simulación\n- Mantenibilidad del código mediante TypeScript y pruebas unitarias\n- Seguridad en la autenticación y autorización de usuarios\n- Portabilidad del despliegue mediante contenedores\n\n## Componentes de Arquitectura\n1. **Frontend SPA (React + TypeScript)**: Interfaz de usuario interactiva para modelado y visualización de sistemas distribuidos.\n2. **Backend API (Node.js + Express)**: Servicio RESTful para gestión de proyectos, usuarios y configuración de simulaciones.\n3. **Motor de Simulación (Worker Node.js)**: Procesa eventos de simulación de manera asíncrona, actualizando el estado del grafo en tiempo real.\n4. **Servicio de WebSocket**: Canal bidireccional para transmitir actualizaciones del motor de simulación al frontend.\n5. **Base de Datos PostgreSQL**: Almacenamiento persistente de proyectos, configuraciones y resultados de simulaciones.\n6. **Caché Redis**: Almacenamiento temporal de estados de simulación activos y sesiones de usuario.\n7. **Sistema de Exportación**: Genera diagramas en formatos PNG, SVG y JSON para integración con otras herramientas.\n\n## Plan de Integraciones\n- API REST para CRUD de proyectos y nodos del sistema distribuido.\n- WebSocket para transmisión de eventos de simulación en tiempo real.\n- Integración con GitHub/GitLab para importar arquitecturas desde repositorios.\n- Exportación a formatos estándar (PNG, SVG, JSON, PlantUML).\n- API de autenticación OAuth2 con proveedores externos (Google, GitHub).\n- Webhook para notificar eventos de simulación a sistemas externos.\n\n## Estrategia de Despliegue\nEl despliegue se realizará en la nube utilizando AWS como proveedor principal, aprovechando servicios como EKS (Kubernetes) para orquestación de contenedores, RDS para PostgreSQL y ElastiCache para Redis. La contenedorización se implementa con Docker, creando imágenes optimizadas para cada componente (frontend, backend, worker de simulación). El pipeline CI/CD se configura con GitHub Actions, incluyendo etapas de linting, pruebas unitarias, pruebas de integración, construcción de imágenes Docker y despliegue automatizado en los entornos de staging y producción. Se definen tres ambientes: desarrollo (dev) con recursos mínimos y base de datos compartida, staging que replica producción para pruebas de carga, y producción con alta disponibilidad y escalado automático. La estrategia de rollout es blue-green, permitiendo cambios sin downtime mediante la conmutación entre dos entornos completos. Para backup y disaster recovery, se implementan snapshots diarios de RDS, replicación cross-region de datos críticos y un plan de restauración con RTO de 4 horas y RPO de 1 hora. La alta disponibilidad se logra con múltiples réplicas de los servicios en diferentes zonas de disponibilidad y un balanceador de carga (ALB) distribuyendo el tráfico.\n\n## Riesgos Identificados\n- Complejidad en la simulación precisa de sistemas distribuidos reales, lo que puede requerir iteraciones adicionales.\n- Rendimiento del renderizado de grafos con más de 10,000 nodos, que podría degradar la experiencia de usuario.\n- Dependencia de bibliotecas de terceros (D3.js) que pueden tener limitaciones en interactividad avanzada.\n- Posible sobrecarga del motor de simulación si múltiples usuarios ejecutan simulaciones concurrentes.\n- Curva de aprendizaje para usuarios no técnicos al modelar sistemas distribuidos complejos.\n\n## Acciones Recomendadas\n1. Configurar el repositorio de código con estructura de monorepo usando Turborepo para gestionar frontend y backend.\n2. Implementar el modelo de datos en PostgreSQL para proyectos, nodos, aristas y configuraciones de simulación.\n3. Desarrollar el motor de simulación básico con capacidad de ejecutar eventos secuenciales y paralelos.\n4. Crear el componente de visualización de grafos con D3.js, incluyendo zoom, pan y selección de nodos.\n5. Configurar el pipeline CI/CD con GitHub Actions para pruebas automáticas y despliegue en staging.\n6. Implementar autenticación JWT con refresh tokens y protección de rutas en el frontend.\n\n## Próximos Pasos\n1. Realizar un spike técnico para validar el rendimiento de D3.js con 5,000 nodos y 10,000 aristas.\n2. Diseñar la interfaz de usuario para el modelado de sistemas distribuidos (arrastrar y soltar componentes).\n3. Definir el formato de datos de simulación (eventos, estados, métricas) en conjunto con el equipo de producto.\n4. Configurar el entorno de desarrollo local con Docker Compose para frontend, backend, PostgreSQL y Redis.\n5. Crear historias de usuario para las funcionalidades core del MVP (crear proyecto, agregar nodos, ejecutar simulación básica).\n\n## Preguntas Abiertas\n- ¿Se requiere soporte para simulación de fallos (caídas de nodos, latencia de red) desde la versión inicial?\n- ¿Cuál es el número máximo de nodos y aristas que debe soportar la herramienta en producción?\n- ¿Se necesita integración con herramientas de monitoreo existentes (Prometheus, Grafana) para importar datos reales?\n- ¿El motor de simulación debe ejecutarse en el cliente (WebAssembly) o en el servidor para mayor control?\n- ¿Hay requisitos de accesibilidad (WCAG) que deban cumplirse en la interfaz de usuario?"
+      },
+      "session_current_phase": "ui_ux",
+      "project_name": "distroviz",
+      "repository_context": null
+    },
+    "fidelity_requirements": [
+      "Match spacing, sizing, typography, colors, radii, effects, and component states 1:1.",
+      "Preserve Figma hierarchy and section order unless impossible in the target framework.",
+      "Use Code Connect mappings when present before inventing new components.",
+      "Prefer existing project components and design-system tokens when they match the Figma variables.",
+      "Use screenshots as visual regression references during implementation.",
+      "Document any unavoidable deviation with the affected Figma node ID."
+    ],
+    "design_bundle_summary": {
+      "visual_direction": "Dashboard profesional y limpio para logística, con énfasis en claridad de datos operativos. Paleta basada en azul corporativo (#2563EB) como color primario, con acentos verdes para estados positivos y rojos para alertas. Tipografía sans-serif moderna (Inter). Modo oscuro/claro con transiciones suaves. Gráficos con colores distintivos por planta. Badges de estado con colores semánticos.",
+      "page_count": 1,
+      "component_count": 12,
+      "has_tokens": true
+    }
+  },
+  "design_bundle": {
+    "visual_direction": "Dashboard profesional y limpio para logística, con énfasis en claridad de datos operativos. Paleta basada en azul corporativo (#2563EB) como color primario, con acentos verdes para estados positivos y rojos para alertas. Tipografía sans-serif moderna (Inter). Modo oscuro/claro con transiciones suaves. Gráficos con colores distintivos por planta. Badges de estado con colores semánticos.",
+    "design_tokens": {
+      "colors": {
+        "primary": "#2563EB",
+        "primary_hover": "#1D4ED8",
+        "primary_light": "#DBEAFE",
+        "success": "#16A34A",
+        "success_light": "#DCFCE7",
+        "warning": "#EAB308",
+        "warning_light": "#FEF9C3",
+        "danger": "#DC2626",
+        "danger_light": "#FEE2E2",
+        "info": "#3B82F6",
+        "info_light": "#DBEAFE",
+        "background_light": "#F9FAFB",
+        "background_dark": "#111827",
+        "surface_light": "#FFFFFF",
+        "surface_dark": "#1F2937",
+        "text_primary_light": "#111827",
+        "text_primary_dark": "#F9FAFB",
+        "text_secondary_light": "#6B7280",
+        "text_secondary_dark": "#9CA3AF",
+        "border_light": "#E5E7EB",
+        "border_dark": "#374151",
+        "chart_colors": [
+          "#2563EB",
+          "#16A34A",
+          "#EAB308",
+          "#DC2626",
+          "#8B5CF6",
+          "#EC4899"
+        ]
+      },
+      "typography": {
+        "font_family": "Inter, sans-serif",
+        "headings": {
+          "h1": {
+            "size": "24px",
+            "weight": 700,
+            "line_height": "32px"
+          },
+          "h2": {
+            "size": "20px",
+            "weight": 600,
+            "line_height": "28px"
+          },
+          "h3": {
+            "size": "16px",
+            "weight": 600,
+            "line_height": "24px"
+          }
+        },
+        "body": {
+          "size": "14px",
+          "weight": 400,
+          "line_height": "20px"
+        },
+        "small": {
+          "size": "12px",
+          "weight": 400,
+          "line_height": "16px"
+        },
+        "kpi_value": {
+          "size": "32px",
+          "weight": 700,
+          "line_height": "40px"
+        },
+        "kpi_label": {
+          "size": "14px",
+          "weight": 500,
+          "line_height": "20px"
+        }
+      },
+      "spacing": {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "2xl": "48px"
+      },
+      "border_radius": {
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px",
+        "full": "9999px"
+      },
+      "shadows": {
+        "card": "0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)",
+        "card_hover": "0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06)",
+        "dropdown": "0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)"
+      },
+      "icon_image_style": "Lucide icons, 20px default size, stroke width 2, rounded caps",
+      "motion_interaction": "Transiciones de 300ms para hover y tema oscuro/claro. Tooltips con fade in 200ms. Spinner de carga animado."
+    },
+    "page_structure": [
+      "Dashboard principal (única página SPA)"
+    ],
+    "base_components": [
+      {
+        "name": "Header",
+        "description": "Barra superior con logo/nombre 'DistroViz', subtítulo 'Dashboard de Distribución', y botón de toggle tema (sol/luna). Fondo primary en modo claro, surface_dark en modo oscuro."
+      },
+      {
+        "name": "FilterBar",
+        "description": "Contenedor con dos selectores: 'Planta de Origen' (opción 'Todas' + lista dinámica) y 'Estado de Orden' (opción 'Todos' + delivered/in_transit/pending/cancelled). Alineados horizontalmente con gap md."
+      },
+      {
+        "name": "KpiCard",
+        "description": "Tarjeta con icono (Lucide), valor numérico grande, etiqueta descriptiva. Fondo surface, borde sutil, sombra card. Loading state con skeleton."
+      },
+      {
+        "name": "TrendChart",
+        "description": "Gráfico de líneas (Recharts LineChart) con tooltip, leyenda, eje X de meses, eje Y de unidades. Colores de chart_colors."
+      },
+      {
+        "name": "PlantChart",
+        "description": "Gráfico de barras (Recharts BarChart) con tooltip, una barra por planta, colores distintivos."
+      },
+      {
+        "name": "OrdersTable",
+        "description": "Tabla con columnas: Planta, Centro Destino, Cantidad, Estado (badge), Fecha Despacho, Fecha Entrega. Paginación de 10 filas. Filas alternadas. Badge de estado con colores semánticos."
+      },
+      {
+        "name": "OrderForm",
+        "description": "Formulario modal o inline con campos: planta (select), centro destino (select), cantidad (number), estado (select), fecha despacho (date), fecha entrega (date opcional). Validación local con mensajes de error. Botón 'Crear Orden' (primary)."
+      },
+      {
+        "name": "Toast",
+        "description": "Notificación temporal (5s) con icono y mensaje. Variantes: success (verde), error (rojo), info (azul). Posición superior derecha."
+      },
+      {
+        "name": "ErrorBanner",
+        "description": "Banner de error con mensaje y botón 'Reintentar'. Fondo danger_light, texto danger. Se muestra cuando la API no responde."
+      },
+      {
+        "name": "PrimaryButton",
+        "description": "Botón con fondo primary, texto blanco, border radius md, padding sm md. Hover: primary_hover. Deshabilitado: opacidad 50%."
+      },
+      {
+        "name": "Select",
+        "description": "Selector estilizado con borde, border radius md, padding sm, icono de chevron. Variante con label flotante o placeholder."
+      },
+      {
+        "name": "Badge",
+        "description": "Etiqueta pequeña con border radius full, padding xs sm. Colores: delivered=success, in_transit=info, pending=warning, cancelled=danger."
+      }
+    ],
+    "figma_layout_plan": {
+      "frames": [
+        {
+          "name": "Dashboard principal (única página SPA)"
+        }
+      ],
+      "responsive_notes": "Diseño mobile-first con Tailwind. En desktop los KPIs ocupan 4 columnas iguales, gráficos 50% cada uno. En tablet KPIs 2x2, gráficos apilados al 100%. En mobile todo apilado. Tabla con scroll horizontal en mobile. Formulario en modal para no ocupar espacio.",
+      "layout_strategy": "Layout de una sola columna con secciones apiladas. Uso de contenedores con max-width y padding responsive. Grid para KPIs y gráficos. Flexbox para filtros. La tabla ocupa todo el ancho disponible. El formulario se abre como modal overlay para mantener la vista limpia."
+    },
+    "phase_1_recap": {
+      "preliminary_spec": {
+        "visual_references": [],
+        "constraints": [],
+        "sections_or_pages": [],
+        "confirmed_assumptions": [],
+        "ready_for_phase_2": true,
+        "status": "complete",
+        "open_questions": [],
+        "gaps_to_resolve": []
+      },
+      "inherited_project_brief": {
+        "context_snippets": [
+          "distroviz",
+          "DistroViz es un dashboard web full-stack para visualizar la distribución de producto terminado en manufactura, desarrollado con React, FastAPI y SQLite. El problema actual es la falta de visibilidad en tiempo real de los despachos desde plantas hacia centros de distribución, lo que obliga a los equipos de logística a usar reportes manuales y datos dispersos. La solución propuesta ofrece un panel con KPIs (total unidades despachadas, órdenes completadas, tiempo promedio de entrega, tasa de cumplimiento), gráficos de tendencias mensuales y volumen por planta, una tabla de órdenes paginada con filtros combinables, y un formulario para crear nuevas órdenes. El proyecto se implementará en fases: primero el MVP con funcionalidades core, luego mejoras de UX y posiblemente autenticación. Los beneficios esperados incluyen reducción del tiempo de entrega en un 15% y aumento de la tasa de cumplimie",
+          "completed",
+          "Desarrollar un dashboard web (DistroViz) para visualizar la distribución de producto terminado en manufactura, permitiendo a los equipos de logística y gerencia monitorear métricas clave de despachos desde plantas hacia centros de distribución. El problema actual es la falta de visibilidad en tiempo real sobre el estado de las órdenes, lo que genera retrasos en la toma de decisiones y dificulta la identificación de cuellos de botella. Los afectados son los planificadores de distribución, gerentes de operaciones y equipos de logística, quienes dependen de reportes manuales o datos dispersos. La solución proporcionará un panel unificado con KPIs, gráficos de tendencias y tabla de órdenes, permitiendo filtrar por planta y estado. Se alinea con el objetivo estratégico de mejorar la eficiencia operativa y la capacidad de respuesta. Se priorizará la funcionalidad de visualización de datos en t",
+          "Usuarios Primarios: Planificadores de distribución y gerentes de logística, quienes necesitan monitorear el flujo de órdenes diariamente para ajustar despachos y detectar anomalías. Frecuencia de uso: varias veces al día. Cantidad aproximada: 10-15 usuarios iniciales, con proyección de crecimiento a 30-50 si se expande a otras regiones. Usuarios Secundarios: Gerentes de planta y analistas de operaciones, que consultan el dashboard semanalmente para reportes. Administradores: Equipo de IT que gestiona el despliegue local y mantenimiento, sin autenticación. Dispositivos: Acceso desde navegadores web en escritorios y laptops, con diseño responsive para tablets.",
+          "KPI 1: Reducir el tiempo promedio de entrega en un 15% en los primeros 3 meses post-implementación, medido contra el baseline de datos históricos. KPI 2: Incrementar la tasa de cumplimiento (órdenes entregadas a tiempo) del 60% actual al 80% en 6 meses. KPI 3: Satisfacción del usuario medida mediante encuesta NPS trimestral, con objetivo de alcanzar +50. KPI 4: Adopción: al menos 80% de los usuarios objetivo activos semanalmente después del primer mes. KPI 5: Performance: tiempo de carga del dashboard < 2 segundos en el percentil 95. Herramientas: Google Analytics para adopción, logs de API para performance, encuestas internas para NPS.",
+          "- Sponsor Ejecutivo: Director de Operaciones - responsable de aprobar presupuesto y alinear con objetivos estratégicos. Product Owner: PM de Logística - define prioridades y valida entregas. Usuarios Finales: Equipo de Logística (8 personas) y Gerencia de Operaciones (3 personas) - uso diario. Equipo de IT: Administradores de sistemas locales - responsables de instalación y soporte. Proveedores Externos: Ninguno - todo es desarrollo interno.",
+          "- Presupuesto: Sin límite explícito - pero se asume ajustado al ser un proyecto interno sin aprobación de gastos externos. Timeline: MVP debe estar listo en 3 meses (junio 2026) - con releases quincenales. Tecnológicas: Integración obligatoria con base de datos SQLite local - sin autenticación. Regulatorias: No aplica normativa externa - pero se deben seguir políticas internas de manejo de datos. Recursos: Equipo de 3 desarrolladores (1 frontend - 1 backend - 1 fullstack) y 1 QA. Infraestructura: Despliegue local en servidor Windows - sin cloud.",
+          "Baja adopción por usabilidad",
+          "Baja adopción por parte de usuarios si la interfaz no es intuitiva o los datos no son confiables.",
+          "Alto",
+          "Media",
+          "Realizar pruebas de usabilidad con usuarios reales en fase beta y validar datos con fuentes oficiales.",
+          "Retrasos en desarrollo",
+          "Retrasos en el desarrollo por falta de claridad en requerimientos o cambios de alcance.",
+          "Medio",
+          "Alta",
+          "Establecer reuniones semanales de refinamiento y priorizar backlog con PO."
+        ],
+        "guardrails": [
+          "Treat inherited Owner/Architect context as authoritative over short confirmation messages.",
+          "Use context_snippets to determine the product domain and design direction."
+        ]
+      },
+      "conversation_history": [
+        {
+          "role": "user",
+          "content": "SI ADELANTE"
+        },
+        {
+          "role": "assistant",
+          "content": "¡Perfecto! Con tu confirmación y toda la documentación técnica que ya tenemos (requerimientos, estructura de datos, componentes frontend, datos semilla), avanzo a la Fase 2 de diseño UI/UX. Resumen de lo acordado:\n\n- **Producto**: DistroViz, dashboard web para visualizar distribución de producto terminado en manufactura.\n- **Audiencia**: Planificadores de distribución, gerentes de logística y operaciones (10-15 usuarios iniciales).\n- **Tono**: Profesional, claro, enfocado en datos operativos.\n- **Secciones**: Encabezado con toggle de tema, filtros combinables (planta y estado), 4 tarjetas KPI, gráfico de líneas (tendencia mensual), gráfico de barras (volumen por planta), tabla de órdenes paginada, formulario de creación.\n- **Funcionalidades clave**: KPIs en tiempo real, filtros, gráficos Recharts, tabla con badges de estado, formulario con validación, modo oscuro/claro, diseño responsive.\n- **Stack**: React + Vite + Tailwind CSS + Recharts + Lucide React (frontend), FastAPI + SQLite (backend).\n\nPasamos a la fase de diseño visual. ¡Allá vamos!"
+        }
+      ]
+    },
+    "shared_ui_contract": {
+      "product_name": "distroviz",
+      "site_goal": null,
+      "audience": null,
+      "canonical_screens": [
+        {
+          "key": "dashboard principal (única página spa)",
+          "canonical_title": "Dashboard principal (única página SPA)",
+          "purpose": "",
+          "sections": [],
+          "variants": [
+            {
+              "page_name": "Dashboard principal (única página SPA)",
+              "viewport": "default"
+            }
+          ]
+        }
+      ],
+      "navigation_labels": [
+        "Dashboard principal (única página SPA)"
+      ],
+      "component_names": [
+        "Header",
+        "FilterBar",
+        "KpiCard",
+        "TrendChart",
+        "PlantChart",
+        "OrdersTable",
+        "OrderForm",
+        "Toast",
+        "ErrorBanner",
+        "PrimaryButton",
+        "Select",
+        "Badge"
+      ],
+      "content_consistency_rules": [
+        "Use these exact canonical screen titles and navigation labels across every viewport.",
+        "For mobile/tablet/desktop variants of the same screen, preserve the same content, terminology, CTAs, entities, and section order; only layout density may change.",
+        "Do not translate, rename, abbreviate, or invent synonyms for product features, menu labels, cards, or CTAs between pages.",
+        "If a page brief is sparse, reuse the canonical sections and purpose from this contract instead of inventing unrelated content."
+      ]
+    },
+    "figma_project": {
+      "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+      "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+      "node_id": "4:2",
+      "source": "existing_figma_file"
+    },
+    "figma_frame_specs": [
+      {
+        "page": "Design System",
+        "frames": [
+          {
+            "name": "Design System Overview",
+            "type": "FRAME",
+            "width": 1200,
+            "height": 10,
+            "background": "#F9FAFB",
+            "sections": [
+              {
+                "name": "Overview Header",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#000000",
+                "children": [
+                  "DistroViz Design System",
+                  "Dashboard profesional para distribucion de producto terminado: KPIs operativos, tendencias, volumen por planta, tabla de ordenes y creacion de despachos."
+                ]
+              },
+              {
+                "name": "Color Palette",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#FFFFFF",
+                "children": [
+                  "Color Palette",
+                  "Token Swatches"
+                ]
+              },
+              {
+                "name": "Typography Scale",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#FFFFFF",
+                "children": [
+                  "Typography Scale",
+                  "Type / h1",
+                  "Type / h2",
+                  "Type / h3",
+                  "Type / body",
+                  "Type / small",
+                  "Type / kpi_value",
+                  "Type / kpi_label"
+                ]
+              },
+              {
+                "name": "Spacing, Radius, Shadows",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#FFFFFF",
+                "children": [
+                  "Spacing, Radius, Shadows",
+                  "Spacing Tokens",
+                  "Radius Tokens",
+                  "Shadow Examples"
+                ]
+              },
+              {
+                "name": "Component Reference Grid",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#FFFFFF",
+                "children": [
+                  "Component Reference Grid",
+                  "Base Components"
+                ]
+              },
+              {
+                "name": "Product and Domain Notes",
+                "type": "FRAME",
+                "width": 1104,
+                "height": 10,
+                "layout": "VERTICAL",
+                "fill": "#FFFFFF",
+                "children": [
+                  "Product and Domain Notes",
+                  "Producto: DistroViz, dashboard web full-stack para manufactura y logistica.",
+                  "Usuarios: planificadores de distribucion, gerentes de logistica, gerentes de planta y analistas de operaciones.",
+                  "Prioridad UX: lectura rapida de KPIs, filtros combinables, estados claros y deteccion de cuellos de botella.",
+                  "Direccion visual: profesional, limpio, corporativo, con modo claro/oscuro y transiciones suaves.",
+                  "Iconografia: Lucide icons, 20px default, stroke width 2, rounded caps.",
+                  "Interacciones: hover 300ms, tooltips fade 200ms, spinner de carga animado."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "page": "Dashboard principal (única página SPA)",
+        "frames": [
+          {
+            "name": "Dashboard principal (única página SPA) - Desktop",
+            "type": "FRAME",
+            "width": 1200,
+            "height": 1680,
+            "background": "#F9FAFB",
+            "sections": [
+              {
+                "name": "Header",
+                "type": "FRAME",
+                "width": 1200,
+                "height": 92,
+                "fill": "#2563EB",
+                "children": [
+                  "DistroViz",
+                  "Dashboard de Distribución",
+                  "Nav item/Dashboard principal (única página SPA)",
+                  "Theme toggle"
+                ]
+              },
+              {
+                "name": "Dashboard principal (única página SPA)",
+                "type": "TEXT",
+                "width": 540,
+                "height": 32,
+                "fill": "#111827"
+              },
+              {
+                "name": "Visibilidad en tiempo real de despachos de...",
+                "type": "TEXT",
+                "width": 620,
+                "height": 20,
+                "fill": "#6B7280"
+              },
+              {
+                "name": "ErrorBanner/API degradada",
+                "type": "FRAME",
+                "width": 318,
+                "height": 54,
+                "fill": "#FEE2E2",
+                "children": [
+                  "API sin respuesta · Reintentar"
+                ]
+              },
+              {
+                "name": "FilterBar",
+                "type": "FRAME",
+                "width": 1064,
+                "height": 96,
+                "fill": "#FFFFFF",
+                "children": [
+                  "Planta de Origen",
+                  "Select/Planta de Origen",
+                  "Estado de Orden",
+                  "Select/Estado de Orden",
+                  "Badge/Actualizado"
+                ]
+              },
+              {
+                "name": "KpiCard/Unidades despachadas",
+                "type": "FRAME",
+                "width": 250,
+                "height": 132,
+                "fill": "#FFFFFF",
+                "children": [
+                  "↗ icon",
+                  "Unidades despachadas",
+                  "42,860",
+                  "+8.2% esta semana"
+                ]
+              },
+              {
+                "name": "KpiCard/Órdenes completadas",
+                "type": "FRAME",
+                "width": 250,
+                "height": 132,
+                "fill": "#FFFFFF",
+                "children": [
+                  "✓ icon",
+                  "Órdenes completadas",
+                  "318",
+                  "+24 completadas"
+                ]
+              },
+              {
+                "name": "KpiCard/Tiempo promedio",
+                "type": "FRAME",
+                "width": 250,
+                "height": 132,
+                "fill": "#FFFFFF",
+                "children": [
+                  "⏱ icon",
+                  "Tiempo promedio",
+                  "2.4d",
+                  "-15% vs baseline"
+                ]
+              },
+              {
+                "name": "KpiCard/Tasa de cumplimiento",
+                "type": "FRAME",
+                "width": 250,
+                "height": 132,
+                "fill": "#FFFFFF",
+                "children": [
+                  "★ icon",
+                  "Tasa de cumplimiento",
+                  "78%",
+                  "+18 pts hacia meta"
+                ]
+              },
+              {
+                "name": "TrendChart/Tendencia mensual",
+                "type": "FRAME",
+                "width": 640,
+                "height": 330,
+                "fill": "#FFFFFF",
+                "children": [
+                  "Tendencia mensual de unidades despachadas",
+                  "Unidades por mes, comparativo operativo",
+                  "Grid line",
+                  "Grid line",
+                  "Grid line",
+                  "Grid line",
+                  "Grid line",
+                  "Despachos line segment",
+                  "Despachos line segment",
+                  "Despachos line segment",
+                  "Despachos line segment",
+                  "Despachos line segment",
+                  "Dato Ene",
+                  "Ene",
+                  "Dato Feb",
+                  "Feb",
+                  "Dato Mar",
+                  "Mar",
+                  "Dato Abr",
+                  "Abr",
+                  "Dato May",
+                  "May",
+                  "Dato Jun",
+                  "Jun",
+                  "Badge/+12.4% vs ant."
+                ]
+              },
+              {
+                "name": "PlantChart/Volumen por planta",
+                "type": "FRAME",
+                "width": 400,
+                "height": 330,
+                "fill": "#FFFFFF",
+                "children": [
+                  "Volumen por planta",
+                  "Unidades despachadas esta semana",
+                  "Bar/Norte",
+                  "Norte",
+                  "2790",
+                  "Bar/Centro",
+                  "Centro",
+                  "2160",
+                  "Bar/Sur",
+                  "Sur",
+                  "1728",
+                  "Bar/Pacífico",
+                  "Pacífico",
+                  "1296"
+                ]
+              },
+              {
+                "name": "OrdersTable/Órdenes recientes",
+                "type": "FRAME",
+                "width": 1064,
+                "height": 382,
+                "fill": "#FFFFFF",
+                "children": [
+                  "Órdenes recientes",
+                  "Despachos desde plantas hacia centros de d...",
+                  "PrimaryButton/Crear Orden",
+                  "Table header",
+                  "Norte",
+                  "CD Monterrey",
+                  "1,240",
+                  "Badge/Entregada",
+                  "12 May 2026",
+                  "13 May 2026",
+                  "Alternate row",
+                  "Centro",
+                  "CD Bajío",
+                  "860",
+                  "Badge/En tránsito",
+                  "12 May 2026",
+                  "14 May 2026",
+                  "Sur",
+                  "CD Mérida",
+                  "520",
+                  "Badge/Pendiente",
+                  "13 May 2026",
+                  "15 May 2026",
+                  "Alternate row",
+                  "Pacífico",
+                  "CD Tijuana",
+                  "310",
+                  "Badge/Cancelada",
+                  "11 May 2026",
+                  "-",
+                  "Norte",
+                  "CD Saltillo",
+                  "1,080",
+                  "Badge/Entregada",
+                  "10 May 2026",
+                  "12 May 2026",
+                  "Mostrando 1-5 de 42 órdenes",
+                  "Página 1 de 5"
+                ]
+              },
+              {
+                "name": "OrderForm/Crear nueva orden",
+                "type": "FRAME",
+                "width": 1064,
+                "height": 244,
+                "fill": "#FFFFFF",
+                "children": [
+                  "Crear nueva orden",
+                  "Formulario rápido para registrar un despac...",
+                  "Planta",
+                  "Select/Planta",
+                  "Centro destino",
+                  "Select/Centro destino",
+                  "Estado",
+                  "Select/Estado",
+                  "Fecha despacho",
+                  "Select/Fecha despacho",
+                  "Cantidad",
+                  "Input/Cantidad",
+                  "PrimaryButton/Guardar",
+                  "Toast/Orden creada"
+                ]
+              },
+              {
+                "name": "DistroViz · logística manufactura · MVP lo...",
+                "type": "TEXT",
+                "width": 500,
+                "height": 16,
+                "fill": "#6B7280"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "/figma_frame_specs/1/frames/0/sections/4/children/3": "Select/Volumen por Planta",
+    "/figma_frame_specs/1/frames/0/sections/4/children": [
+      "Planta de Origen",
+      "Select/Planta de Origen",
+      "Estado de Orden",
+      "Select/Estado de Orden",
+      "Volumen por Planta",
+      "Select/Volumen por Planta",
+      "Badge/Actualizado"
+    ]
+  },
+  "last_refinement": {
+    "modification_scope": "none",
+    "targets": [],
+    "preserve_structure": true,
+    "patch_operations": []
+  },
+  "preliminary_spec": {
+    "visual_references": [],
+    "constraints": [],
+    "sections_or_pages": [],
+    "confirmed_assumptions": [],
+    "ready_for_phase_2": true,
+    "status": "complete",
+    "open_questions": [],
+    "gaps_to_resolve": []
+  },
+  "figma_artifacts": {
+    "get_metadata": {
+      "success": true,
+      "result": {
+        "success": true,
+        "action": "get_metadata",
+        "auth_required": false,
+        "message": "Retrieved top-level Figma document metadata.",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+          "metadata": "No nodeId was provided. Listing the top-level pages of the document. Call get_metadata again with one of the page ids below (or any node id underneath) to get the XML metadata for that subtree.\n\nTop-level pages of the document:\n- 0:1: Design System"
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null
+    },
+    "get_design_context": {
+      "success": true,
+      "result": {
+        "success": true,
+        "action": "get_design_context",
+        "auth_required": false,
+        "message": "Retrieved React + TypeScript + Tailwind design context for the Design System Overview frame.",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+          "page": {
+            "node_id": "0:1",
+            "name": "Design System"
+          },
+          "node": {
+            "node_id": "3:2",
+            "name": "Design System Overview"
+          },
+          "context_summary": {
+            "component": "DesignSystemOverview",
+            "frameworks": "React",
+            "languages": "TypeScript",
+            "implementation_target": "React + TypeScript + Tailwind CSS",
+            "tokens": {
+              "primary": "#2563EB",
+              "primary_hover": "#1D4ED8",
+              "primary_light": "#DBEAFE",
+              "success": "#16A34A",
+              "warning": "#EAB308",
+              "danger": "#DC2626",
+              "background_light": "#F9FAFB",
+              "background_dark": "#111827",
+              "surface_light": "#FFFFFF",
+              "surface_dark": "#1F2937",
+              "text_primary_light": "#111827",
+              "text_secondary_light": "#6B7280",
+              "border_light": "#E5E7EB"
+            },
+            "typography": [
+              "Inter Bold 32/40",
+              "Inter Semi Bold 20/28",
+              "Inter Semi Bold 16/24",
+              "Inter Regular 14/20",
+              "Inter Regular 12/16"
+            ],
+            "spacing": [
+              "xs 4px",
+              "sm 8px",
+              "md 16px",
+              "lg 24px",
+              "xl 32px",
+              "2xl 48px"
+            ],
+            "radii": [
+              "sm 4px",
+              "md 8px",
+              "lg 12px",
+              "full 9999px"
+            ],
+            "base_components": [
+              "Header",
+              "FilterBar",
+              "KpiCard",
+              "TrendChart",
+              "PlantChart",
+              "OrdersTable",
+              "OrderForm",
+              "Toast",
+              "ErrorBanner",
+              "PrimaryButton",
+              "Select",
+              "Badge"
+            ],
+            "product_notes": "DistroViz is a professional distribution/manufacturing logistics dashboard focused on KPIs, filters, order states, bottleneck detection, light/dark mode, Lucide icons, and smooth interactions."
+          }
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null
+    },
+    "get_variable_defs": {
+      "success": true,
+      "result": {
+        "success": true,
+        "action": "get_variable_defs",
+        "auth_required": false,
+        "message": "No Figma variables or styles were found for the file; the file contains one top-level page named \"Design System\".",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+          "node_id": "0:1",
+          "pages": [
+            {
+              "node_id": "0:1",
+              "name": "Design System"
+            }
+          ],
+          "variables": {},
+          "styles": {},
+          "notes": [
+            "get_variable_defs was called for node 0:1; the tool reported no selected layer requirement for variable extraction.",
+            "A design system asset search for variables/styles returned empty arrays."
+          ]
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null
+    },
+    "get_code_connect_map": {
+      "success": false,
+      "result": {
+        "success": false,
+        "action": "get_code_connect_map",
+        "auth_required": false,
+        "message": "Unable to retrieve Code Connect mappings: the authenticated Figma account needs a Developer seat in an Organization or Enterprise plan to access Code Connect.",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "debug_uuid": "5254505c-a21e-4656-9696-2632c2c0d3a7",
+          "code_connect_map": null
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null,
+      "error": "Unable to retrieve Code Connect mappings: the authenticated Figma account needs a Developer seat in an Organization or Enterprise plan to access Code Connect."
+    },
+    "get_screenshot": {
+      "success": true,
+      "result": {
+        "success": true,
+        "action": "get_screenshot",
+        "auth_required": false,
+        "message": "Screenshot generated for Figma file root node 0:1.",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "node_id": "0:1",
+          "image_url": "https://www.figma.com/api/mcp/asset/d4eb49e2-01e8-4bbf-ab02-ee1bba1b3453",
+          "width": 1200,
+          "height": 10,
+          "format": "png",
+          "original_width": 1200,
+          "original_height": 10
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null
+    },
+    "create_design_system_rules": {
+      "success": true,
+      "result": {
+        "success": true,
+        "action": "create_design_system_rules",
+        "auth_required": false,
+        "message": "Generated React + TypeScript + Tailwind design system translation rules from the Figma file metadata.",
+        "figma": {
+          "file_key": "FkqUfGFTHxwD9UqUZ0JjoY",
+          "file_url": "https://www.figma.com/design/FkqUfGFTHxwD9UqUZ0JjoY",
+          "suggested_path": "docs/design-system-rules.md",
+          "rules_content": "# Design System Implementation Rules\n\nTarget stack: React + TypeScript + Tailwind CSS.\n\nUse the DistroViz design system as the source of truth. Implement a professional logistics/manufacturing dashboard focused on KPIs, distribution trends, plant volume, order tables, and order creation workflows.\n\n## Tokens\nMap Figma colors to Tailwind theme tokens: primary #2563EB, primary_hover #1D4ED8, primary_light #DBEAFE, success #16A34A, success_light #DCFCE7, warning #EAB308, warning_light #FEF9C3, danger #DC2626, danger_light #FEE2E2, info #3B82F6, background_light #F9FAFB, background_dark #111827, surface_light #FFFFFF, surface_dark #1F2937, text_primary_light #111827, text_primary_dark #F9FAFB, text_secondary_light #6B7280, text_secondary_dark #9CA3AF, border_light #E5E7EB, border_dark #374151. Chart colors: #2563EB, #16A34A, #EAB308, #DC2626, #8B5CF6, #EC4899.\n\n## Typography\nUse Inter. H1: 24px/32px bold. H2: 20px/28px semibold. H3: 16px/24px semibold. Body: 14px/20px regular. Small: 12px/16px regular. KPI value: 32px/40px bold. KPI label: 14px/20px medium.\n\n## Spacing And Shape\nUse spacing tokens xs 4px, sm 8px, md 16px, lg 24px, xl 32px, 2xl 48px. Radius tokens: sm 4px, md 8px, lg 12px, full 9999px. Prefer md radius for cards, inputs, and dashboard panels.\n\n## Components\nCreate reusable React components for Header, FilterBar, KpiCard, TrendChart, PlantChart, OrdersTable, OrderForm, Toast, ErrorBanner, PrimaryButton, Select, and Badge. Components should accept typed props, expose loading/error states where relevant, and use tokens rather than hard-coded one-off styles.\n\n## UI Behavior\nUse Lucide icons at 20px, stroke width 2. Apply hover transitions around 300ms, tooltip fades around 200ms, and animated loading spinners. Support light and dark mode using token pairs. Keep layouts dense, readable, and operational rather than marketing-oriented.\n\n## Tailwind Guidance\nExtend tailwind.config with semantic token names, then consume classes like bg-primary, text-text-primary-light, border-border-light, and dark:bg-surface-dark. Avoid arbitrary colors unless a Figma token is missing. Use responsive grid layouts for KPI cards and dashboard charts, preserving hierarchy and scanability."
+        }
+      },
+      "auth_required": false,
+      "provider": "codex",
+      "return_code": 0,
+      "model": null
+    }
+  }
+}
